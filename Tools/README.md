@@ -26,4 +26,4 @@ For the gimbal LEDs, also add a global function: switch `ON`, function `RGB LED`
 - VTX: `SENDEN` changes the drone only. `MIT BRILLE` also sends the channel to an ExpressLRS backpack in the goggles, this is not tested with real goggles yet. Both turn off VTX Admin in ExpressLRS, otherwise it would overwrite the channel on the next connect.
 - KANÄLE only suggests channels from 5725 to 5875 MHz.
 - BETAFLIGHT is made for MSP API 1.46 to 1.48. It saves the old values to `/LOGS` before every write. Only change settings with the props off.
-- AKKUS: edit your packs and drones in `ALL` and `MODELS` at the top of `FullSendPack.lua`.
+- AKKUS: the packs are only examples. How to enter your own: [Your battery packs](../README.md#4-your-battery-packs).

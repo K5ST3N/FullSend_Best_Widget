@@ -4,6 +4,20 @@ Best Homescreen and Tools for EDGE TX
 
 FPV cockpit widget and matching dark theme for EdgeTX. Built for the RadioMaster GX15 Max (480x320, touch), running EdgeTX 2.12.2 and Betaflight drones.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Cockpit, ready](Screenshots/cockpit_ready.png)<br>Cockpit, ready to arm | ![Cockpit, armed](Screenshots/cockpit_armed.png)<br>Cockpit, armed |
+| ![Touch menu](Screenshots/menu.png)<br>Touch menu, long press on the cockpit | ![VTX](Screenshots/vtx.png)<br>VTX channel and power |
+| ![Betaflight](Screenshots/betaflight.png)<br>Betaflight PIDs, rates, filters, OSD | ![Channels](Screenshots/channels.png)<br>Free channel for the next pilot |
+| ![Packs](Screenshots/packs.png)<br>Battery packs | ![Flight log](Screenshots/flightlog.png)<br>Flight log |
+| ![Finder](Screenshots/finder.png)<br>Drone finder | ![Light](Screenshots/light.png)<br>Gimbal LEDs |
+
+Rendered on a PC with sample data.
+
+## What is inside
+
 | Folder | Content |
 |---|---|
 | [Widget](Widget) | Cockpit widget for the home screen |
@@ -58,17 +72,32 @@ The cell count is detected automatically. If it is wrong, set the widget option 
 
 ### 4. Your battery packs
 
-File: `Tools/SCRIPTS/TOOLS/FullSendPack.lua`, at the top.
+The packs in this repo are only examples, replace them with your own. File: `Tools/SCRIPTS/TOOLS/FullSendPack.lua`, at the top.
+
+**Step 1: list your packs in `ALL`.** Each entry is one letter, a name and how many of them you have.
 
 ```lua
-local ALL = { { "A", "MY PACK 1300", 4 }, { "B", "MY PACK 650", 6 } }
-local MODELS = { ["MY DRONE"] = "A", ["MY WHOOP"] = "AB" }
+local ALL = { { "A", "PACK 1300 6S", 4 }, { "B", "PACK 650 3S", 6 } }
 ```
 
-- `ALL`: one letter, the name and how many of them you have.
-- `MODELS`: which letters belong to which drone, up to four.
-- Do not change a letter later, the history of the pack depends on it.
-- The drone also needs `pack = true` in `SETUP`.
+This gives you `PACK 1300 6S #1` to `#4` and `PACK 650 3S #1` to `#6`. Put the same numbers on your real packs with a sticker.
+
+**Step 2: tell each drone which packs fit, in `MODELS`.** Use the exact model name and up to four letters.
+
+```lua
+local MODELS = { ["MY DRONE"] = "A", ["MY RACER"] = "B", ["MY OTHER DRONE"] = "AB" }
+```
+
+**Step 3: turn the list on for the drone.** Set `pack = true` for it in `SETUP`, see [Your drones](#1-your-drones).
+
+Good to know:
+
+- Keep names short, up to about 13 characters, so they fit into the cockpit header.
+- To add packs later, raise the number or add a new letter.
+- Never change or reuse a letter, the history of the pack depends on it.
+- Drones that share a letter share the history of these packs.
+- To start from zero, delete `/LOGS/akkus.csv` and the `/LOGS/akku_*.txt` files on the SD card.
+- No pack list wanted, for example for whoops? Leave out `pack = true`. The first menu tile then becomes a reset button for a new pack.
 
 ### 5. Menu tiles
 

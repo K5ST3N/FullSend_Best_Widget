@@ -1,11 +1,10 @@
 local toolName = "TNS|5 AKKUS|TNE"
 -- Battery pass: tap the pack before the flight, the FullSend cockpit logs every flight for it.
 
--- Groups: id, name, number of packs. Never reuse or change an id, the history hangs on it.
+-- EXAMPLE PACKS, put your own here. Groups: id, name, number of packs. Never reuse or change an id, the history hangs on it.
 -- MODELS lists the group ids per drone, up to four; shared groups share their history.
-local ALL = { { "T", "TATTU 1400", 3 }, { "O", "OVONIC 1300", 4 }, { "P", "OVONIC 1480", 2 }, { "Q", "OVONIC 1600", 4 },
-  { "L", "LAVA 550 2S", 6 }, { "M", "LAVA 680 3S", 4 }, { "G", "GNB 720 3S", 5 }, { "S", "TATTU 650 4S", 4 } }
-local MODELS = { ["ERA"] = "TOPQ", ["SOURCE ONE"] = "TOPQ", ["PAVO 20"] = "LMG", ["RACER"] = "MGS" }
+local ALL = { { "A", "PACK 1300 6S", 4 }, { "B", "PACK 1500 6S", 3 }, { "C", "PACK 550 2S", 6 }, { "D", "PACK 650 3S", 4 } }
+local MODELS = { ["ERA"] = "AB", ["SOURCE ONE"] = "AB", ["PAVO 20"] = "CD", ["RACER"] = "D" }
 local GROUPS, ROWS = {}, 1
 
 local LOG = "/LOGS/akkus.csv"
