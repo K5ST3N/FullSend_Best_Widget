@@ -1,0 +1,17 @@
+---
+summary:
+  name: FULL SEND
+  author: Tjark
+  info: "Schwarz, Grau und Blau"
+colors:
+  PRIMARY1:   0xF0F3F8
+  PRIMARY2:   0x0B0D11
+  PRIMARY3:   0x2B5C96
+  SECONDARY1: 0x5C9DE0
+  SECONDARY2: 0x3A4452
+  SECONDARY3: 0x151A21
+  FOCUS:      0x40A0FF
+  EDIT:       0x8FE09A
+  ACTIVE:     0x1F5FA8
+  WARNING:    0xFF3C32
+  DISABLED:   0x75828F
