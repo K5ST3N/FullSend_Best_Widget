@@ -230,6 +230,22 @@ local function used(w)
   return c - w.cap0
 end
 
+-- The first voltage after plugging in can be too low, then the cell count is too small.
+-- More than 4.45 V per cell for a second is impossible: count again, also for the running flight.
+local function recount(w, v, dt)
+  local g = guessCells(v)
+  if w.cells == 0 or g <= w.cells or v <= w.cells * 4.45 then w.overT = 0 return end
+  w.overT = (w.overT or 0) + math.max(0, math.min(dt, 50))
+  if w.overT < 100 then return end
+  local k, f = w.cells / g, w.flight
+  w.cells, w.overT = g, 0
+  w.min = f and w.min * k or 99
+  if f then
+    f.start = f.start * k
+    if f.min < 99 then f.min = f.min * k end
+  end
+end
+
 local function tick(w)
   local now = getTime()
   local dt = now - w.last
@@ -280,6 +296,7 @@ local function tick(w)
       elseif now - w.linkAt > 1000 then w.fresh = false end
     end
     w.volt, w.lastV, w.lastCap = v, v, cap
+    if (w.options.Zellen or 0) == 0 then recount(w, v, dt) end
   end
   if w.options.Zellen and w.options.Zellen > 0 then w.cells = w.options.Zellen end
   if w.cells > 0 and w.volt > 0 then
