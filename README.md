@@ -1,4 +1,4 @@
-# FullSend_Best_Widged
+# FullSend_Best_Widget
 
 Best Homescreen and Tools for EDGE TX
 
